@@ -1,0 +1,265 @@
+:root {
+  --plum: #2b1b3d;
+  --plum-soft: #4a2f66;
+  --pink: #ff7aa8;
+  --pink-deep: #e4487f;
+  --butter: #ffe27a;
+  --mint: #8fe3c8;
+  --paper: #fff8fb;
+  --ink: #2b1b3d;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: "Fredoka", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--plum);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* ---------- Layar (SPA) ---------- */
+.screen {
+  display: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+.screen.active { display: block; animation: screenIn .5s ease; }
+#gate.active, #quiz.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes screenIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+#gate, #quiz {
+  background:
+    radial-gradient(circle at 15% 20%, var(--plum-soft) 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, #6b2c5c 0, transparent 40%),
+    var(--plum);
+}
+
+#main { background: var(--paper); padding-bottom: 120px; }
+
+/* ---------- Kartu ---------- */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 10px 0 var(--pink), 0 24px 40px rgba(0, 0, 0, .35);
+}
+.card h1 { font-size: 1.7rem; margin-bottom: 8px; }
+.card h2 { font-size: 1.4rem; margin: 6px 0 22px; line-height: 1.3; }
+.emoji-big { font-size: 3rem; margin-bottom: 8px; }
+.step { font-family: "Caveat", cursive; font-size: 1.4rem; color: var(--pink-deep); }
+
+input[type="date"] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 56px;
+  margin: 18px 0 8px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: center;
+  border: 3px solid var(--plum);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: center;
+  min-height: 1.4em;
+}
+.hint { font-size: .9rem; opacity: .65; margin-bottom: 16px; }
+input[type="date"]:focus-visible, .btn:focus-visible, button:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  font-size: 1.05rem;
+  padding: 13px 26px;
+  border: 3px solid var(--plum);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--plum);
+  transition: transform .1s, box-shadow .1s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--plum); }
+.btn.primary { background: var(--pink); }
+.btn.yes { background: var(--mint); }
+.btn.runaway { background: #ffd0d0; }
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  min-height: 56px;
+}
+
+.msg { min-height: 1.5em; margin-top: 14px; color: var(--pink-deep); font-weight: 500; }
+
+/* Efek getar */
+.shake { animation: shake .45s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px) rotate(-1deg); }
+  40% { transform: translateX(12px) rotate(1deg); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+/* ---------- Halaman utama ---------- */
+.hero { max-width: 640px; margin: 24px auto 36px; text-align: center; }
+.hero h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); color: var(--pink-deep); margin-bottom: 14px; }
+.hero p { font-size: 1.1rem; line-height: 1.7; }
+
+.gallery {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px 14px;
+}
+@media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 32px 24px; } }
+@media (min-width: 1000px) { .gallery { grid-template-columns: repeat(4, 1fr); } }
+
+.polaroid {
+  background: #fff;
+  padding: 10px 10px 14px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(43, 27, 61, .25);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .2s;
+}
+.polaroid:hover, .polaroid:focus-visible { transform: rotate(0deg) scale(1.05); }
+.polaroid .thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: var(--butter);
+  border-radius: 3px;
+}
+.polaroid .ph {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  background: var(--butter);
+  border-radius: 3px;
+}
+.polaroid .cap { font-family: "Caveat", cursive; font-size: 1.3rem; margin-top: 8px; color: var(--ink); }
+
+.closing { max-width: 500px; margin: 48px auto 0; text-align: center; }
+.note { font-family: "Caveat", cursive; font-size: 1.7rem; margin-bottom: 16px; line-height: 1.3; }
+
+/* ---------- Pemutar musik ---------- */
+.player {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: none;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 28px);
+  padding: 10px 14px;
+  background: var(--plum);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  z-index: 20;
+}
+#main.active .player { display: flex; }
+.player-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.player-info div { display: flex; flex-direction: column; min-width: 0; }
+.player-info strong, .player-info small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+.player-info small { opacity: .7; }
+.disc {
+  width: 36px; height: 36px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--plum);
+}
+.disc.spin { animation: spin 3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.player-ctrl { display: flex; gap: 6px; }
+.player-ctrl button {
+  width: 38px; height: 38px;
+  border: none; border-radius: 50%;
+  background: var(--butter);
+  color: var(--plum);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 16px;
+  background: rgba(43, 27, 61, .85);
+  z-index: 50;
+}
+.lightbox.open { display: flex; animation: screenIn .25s ease; }
+.lightbox-box {
+  position: relative;
+  width: 100%; max-width: 480px;
+  max-height: 92vh; overflow-y: auto;
+  background: #fff;
+  padding: 14px 14px 22px;
+  border-radius: 10px;
+  text-align: center;
+}
+.lightbox-box img { width: 100%; max-height: 60vh; object-fit: contain; display: block; border-radius: 4px; background: var(--butter); }
+.lb-date { font-family: "Caveat", cursive; font-size: 1.5rem; color: var(--pink-deep); margin-top: 12px; }
+.lb-story { margin-top: 6px; line-height: 1.6; }
+.close {
+  position: absolute; top: -14px; right: -6px;
+  width: 38px; height: 38px;
+  border: 3px solid var(--plum); border-radius: 50%;
+  background: var(--pink); color: var(--plum);
+  font-size: 1rem; cursor: pointer;
+}
+
+/* ---------- Hati melayang ---------- */
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp var(--dur, 4s) ease-in forwards;
+}
+@keyframes floatUp {
+  to { transform: translateY(-110vh) translateX(var(--drift, 0px)) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
