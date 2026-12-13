@@ -33,7 +33,9 @@ const CONFIG = {
 
   // Daftar lagu (taruh file di assets/audio/)
   songs: [
-    { src: "assect/lagu/lagu1.m4a", title: "Kita Lewati Berdua", artist: "Overnight" }
+    { src: "assect/lagu/lagu1.m4a", title: "Kita Lewati Berdua", artist: "Overnight" },
+    { src: "assect/lagu/lagu2.m4a", title: "Semua lagu cinta terdengar sama", artist: "Hindia" }
+
   ],
 
   // Foto (taruh file di assets/images/)
