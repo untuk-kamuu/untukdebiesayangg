@@ -98,11 +98,17 @@ const QUESTIONS = [
 const $ = (id) => document.getElementById(id);
 const audio = $("audio");
 let songIndex = 0;
-
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-  $(id).classList.add("active");
-  window.scrollTo(0, 0);
+if (CONFIG.songs.length > 1) {
+  try {
+    // Gantian: setiap dibuka, lagu pertama pindah ke lagu berikutnya
+    const last = parseInt(localStorage.getItem("lastSong"), 10);
+    songIndex = isNaN(last)
+      ? Math.floor(Math.random() * CONFIG.songs.length)
+      : (last + 1) % CONFIG.songs.length;
+    localStorage.setItem("lastSong", songIndex);
+  } catch (e) {
+    songIndex = Math.floor(Math.random() * CONFIG.songs.length);
+  }
 }
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -247,6 +253,9 @@ function updatePlayUI() {
 audio.addEventListener("play", updatePlayUI);
 audio.addEventListener("pause", updatePlayUI);
 audio.addEventListener("ended", nextSong);
+audio.addEventListener("error", () => {
+  $("songArtist").textContent = "⚠ lagu gagal dimuat";
+});
 
 function nextSong() {
   if (!CONFIG.songs.length) return;
