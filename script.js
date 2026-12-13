@@ -31,14 +31,13 @@ const CONFIG = {
     "Aku beruntung punya kamu ✨"
   ],
 
-  // Daftar lagu (taruh file di assets/audio/)
+  // Daftar lagu
   songs: [
     { src: "assect/lagu/lagu1.m4a", title: "Kita Lewati Berdua", artist: "Overnight" },
     { src: "assect/lagu/lagu2.m4a", title: "Semua lagu cinta terdengar sama", artist: "Hindia" }
-
   ],
 
-  // Foto (taruh file di assets/images/)
+  // Foto
   photos: [
     { src: "assect/foto/foto1.jpeg", date: "16 november 2026", story: "Hari pertama kita main bersama." },
     { src: "assect/foto/foto2.jpeg", date: "16 november 2026", story: "Pertama kali foto." },
@@ -63,9 +62,6 @@ const CONFIG = {
     { src: "assect/foto/26.jpeg", date: "12 desember 2026", story: "Hasil fotobooth." },
     { src: "assect/foto/19.jpeg", date: "12 desember 2026", story: "QR hasil fotobooth." },
     { src: "assect/foto/20.jpeg", date: "12 desember 2026", story: "Nonton boxing di the park." }
-
-
-
   ]
 };
 
@@ -97,10 +93,11 @@ const QUESTIONS = [
    ========================================================= */
 const $ = (id) => document.getElementById(id);
 const audio = $("audio");
+
+/* Lagu pertama bergantian setiap web dibuka */
 let songIndex = 0;
 if (CONFIG.songs.length > 1) {
   try {
-    // Gantian: setiap dibuka, lagu pertama pindah ke lagu berikutnya
     const last = parseInt(localStorage.getItem("lastSong"), 10);
     songIndex = isNaN(last)
       ? Math.floor(Math.random() * CONFIG.songs.length)
@@ -109,6 +106,12 @@ if (CONFIG.songs.length > 1) {
   } catch (e) {
     songIndex = Math.floor(Math.random() * CONFIG.songs.length);
   }
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
 }
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
