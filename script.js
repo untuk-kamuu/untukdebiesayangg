@@ -47,7 +47,15 @@ const CONFIG = {
     { src: "assect/foto/foto7.jpeg", date: "02 desember 2026", story: "Aku cosplay jadi seto." },
     { src: "assect/foto/foto8.jpeg", date: "02 desember 2026", story: "Di fotoin rakha." },
     { src: "assect/foto/foto9.jpeg", date: "02 desember 2026", story: "Ini juga di fotoin rakha." },
-    { src: "assect/foto/foto10.jpeg", date: "04 desember 2026", story: "Kuku baru pacarkuu." }
+    { src: "assect/foto/foto10.jpeg", date: "04 desember 2026", story: "Kuku baru pacarkuu." },
+    { src: "assect/foto/11.jpeg", date: "06 desember 2026", story: "Dia habis main kunci kamar ketinggalan di kak gc." },
+    { src: "assect/foto/12.jpeg", date: "06 desember 2026", story: "sayangku habis catokan." },
+    { src: "assect/foto/14.jpeg", date: "09 desember 2026", story: "Makan lontong sayur sehabis pulang kerjaa." },
+    { src: "assect/foto/16.jpeg", date: "10 desember 2026", story: "Di pap sayang shift pagi bangt." },
+    { src: "assect/foto/17.jpeg", date: "12 desember 2026", story: "nyamperin ke kerjaan pacarkuu." },
+    { src: "assect/foto/18.jpeg", date: "12 desember 2026", story: "Fotobooth pertama kaliii." },
+    { src: "assect/foto/19.jpeg", date: "12 desember 2026", story: "QR hasil fotobooth." },
+    { src: "assect/foto/20.jpeg", date: "12 desember 2026", story: "Nonton boxing di the park." },
 
   ]
 };
